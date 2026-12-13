@@ -19,7 +19,7 @@ no sea takimata sanctus est Lorem ipsum dolor sit amet.
 """
 endglobal
 
-snippet abox "It's really a box."
+snippet abox "It's really a box." b
 `!p snip.rv = '┌' + '─' * (len(t[1]) + 2) + '┐'`
 │ $1 │
 `!p snip.rv = '└' + '─' * (len(t[1]) + 2) + '┘'`
@@ -141,6 +141,10 @@ suffix = ":"
 count = 80 - len(prefix) - len(suffix)
 snip.rv = prefix + ("-" * count) + suffix
 ` $0
+endsnippet
+
+snippet ;trademark "" bA
+™
 endsnippet
 
 # vim:ft=snippets:

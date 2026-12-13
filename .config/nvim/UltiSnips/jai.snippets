@@ -71,11 +71,6 @@ snippet "(hs|phs)" "hello sailer" brA
 print("Hello, Sailer!\n");
 endsnippet
 
-# print
-snippet "(print\(|pt)" "print()" brA
-print("$0");
-endsnippet
-
 snippet section "Section" b
 print("--------------------: $0\n");
 endsnippet
@@ -138,6 +133,12 @@ snippet "(\w+);st" "struct" brA
 }
 endsnippet
 
+#snippet "(\w+) :: st" "struct" brA
+#`!p snip.rv = match.group(1)` :: struct {
+#	$0
+#}
+#endsnippet
+
 # from: b = a;cast
 #   to: b = cast($0) a;
 snippet "^(\s*)(.*);cast" "postfix cast" rA
@@ -173,14 +174,84 @@ endsnippet
 
 # first.jai
 
-snippet ;first "first.jai" bA
+snippet ;first "" bA
+#!/bin/env jai
+
+OUTPUT_NAME :: "${0:game}";
+OUTPUT_PATH :: ".";
+
+#run {
+	make_directory_if_it_does_not_exist(OUTPUT_PATH);
+
+	w := compiler_create_workspace("Target Program");
+
+	options := get_build_options(w);
+	options.output_executable_name = OUTPUT_NAME;
+	options.output_path = OUTPUT_PATH;
+	options.text_output_flags = 0;
+	options.emit_debug_info = .NONE;
+	set_build_options(options, w);
+
+	compiler_begin_intercept(w);
+	add_build_file("main.jai", w);
+	message_loop();
+	compiler_end_intercept(w);
+
+	run_command(sprint("%/%.exe", OUTPUT_PATH, OUTPUT_NAME));
+	set_build_options_dc(.{do_output=false});
+}
+
+generated_code := false;
+
+message_loop :: () {
+	while true {
+		message := compiler_wait_for_message();
+		if message.kind == {
+			case .TYPECHECKED;
+				typechecked := cast(*Message_Typechecked) message;
+
+				//
+				// @TODO
+				//
+
+			case .PHASE;
+				phase := cast(*Message_Phase) message;
+				if phase.phase == .TYPECHECKED_ALL_WE_CAN {
+					if !generated_code {
+						generate_code(message.workspace);
+						generated_code = true;
+					}
+				}
+
+			case .COMPLETE;
+				break;
+		}
+	}
+}
+
+INSERTTION_STRING :: #string END
+TEXT :: "Hello, %!\n";
+END
+
+generate_code :: (w: Workspace) {
+	build_string := sprint(INSERTTION_STRING, "Sailor");
+	add_build_string(build_string, w);
+}
+
+#import "Compiler";
+#import "Basic";
+#import "File";
+#import "Process";
+endsnippet
+
+snippet ;simplefirst "first.jai" bA
 #!/bin/env jai
 
 output_name :: "${0:${VISUAL:app}}";
 output_path :: "bin";
 
 #run {
-	make_directory_if_it_does_not_exit(output_path);
+	make_directory_if_it_does_not_exist(output_path);
 
 	w := compiler_create_workspace("Target Program");
 	if !w {
@@ -304,7 +375,7 @@ message_loop :: () {
 }
 endsnippet
 
-snippet ;output "do_output=false" bA
+snippet ;dcno "do_output=false" bA
 set_build_options_dc(.{do_output=false});
 endsnippet
 
@@ -353,4 +424,43 @@ ${1:macro} :: (${2:body}: Code) #expand {
 }
 endsnippet
 
+snippet ;winit "config simp for windows" bA
+#if OS == .WINDOWS {
+	Windows :: #import "Windows";
+	Windows.SetProcessDPIAware();
+
+	// Windows is very bad at thread-switching by default unless you do this. Sad.
+	Windows.timeBeginPeriod(1);
+}
+endsnippet
+
+snippet "(\d+)pt" "Centered print banner" rbA
+print("/* `!p
+width   = int(match.group(1))
+padding = max(0, width - len(t[1]) - 8)
+snip.rv = "-" * (padding // 2)
+` ${1:${VISUAL:qiekn}} `!p
+snip.rv = "-" * (padding - padding // 2)
+` */\\n");
+$0
+endsnippet
+
 # vim: ts=2
+
+# comment
+snippet /// "" bA
+//
+// $0
+//
+endsnippet
+
+snippet ;cc "" bA
+//
+// $0
+//
+endsnippet
+
+#scope
+snippet sbind "" bA
+#scope_bind($1)($0);
+endsnippet
