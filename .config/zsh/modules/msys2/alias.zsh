@@ -19,7 +19,7 @@ alias msys2conf='nvim ~/.dotfiles/.config/zsh/modules/msys2/'
 alias msys2reload='source ~/.dotfiles/.config/zsh/loader.zsh'
 alias ls=eza
 alias jaistl='cd /e/apps/jai/modules/'
-alias view='irfanview'
+alias view='/e/apps/image-viewer/view.exe'
 
 fp() {
     "C:/Users/user/AppData/Local/Voidstar/FilePilot/FPilot.exe" "$@" >/dev/null 2>&1 &!
