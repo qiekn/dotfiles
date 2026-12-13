@@ -70,8 +70,8 @@ return {
         defaults = {
           file_ignore_patterns = {
             "%.meta$", -- used for Unity projects
-            "%.png$",
-            "%.jpg$",
+            -- "%.png$",
+            -- "%.jpg$",
             "%.ogg$",
             "%.wav$",
             "%.mp3$",

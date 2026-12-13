@@ -40,6 +40,7 @@ return {
           css = true,
           javascript = true,
           lua = true,
+          html = true,
         }
         if disable_filetypes[vim.bo[bufnr].filetype] then
           return nil

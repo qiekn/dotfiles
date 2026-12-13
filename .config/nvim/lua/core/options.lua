@@ -3,7 +3,7 @@
 local set = vim.opt
 
 set.number = true
-set.relativenumber = true
+set.relativenumber = false
 set.cursorline = true
 set.mouse = "a"
 
@@ -13,9 +13,11 @@ set.shiftwidth = 0
 set.expandtab = true
 set.breakindent = true -- Enable break indent
 
+set.autoread = true
+
 set.list = true
 set.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
-vim.cmd("autocmd FileType go,jai,netrw setlocal nolist")
+vim.cmd("autocmd FileType go,netrw setlocal nolist")
 
 -- Sync clipboard between OS and Neovim.
 --  Schedule the setting after `UiEnter` because it can increase startup-time.
@@ -56,7 +58,7 @@ vim.api.nvim_create_autocmd("FileType", {
 set.inccommand = "split"
 
 -- Minimal number of screen lines to keep above and below the cursor.
-set.scrolloff = 10
+set.scrolloff = 5
 
 -- comment :h gc
 vim.api.nvim_create_autocmd("FileType", {
@@ -72,16 +74,19 @@ set.concealcursor = "nc"
 
 -- File Encoding
 set.fileencodings = { "utf-8", "gb2312", "gbk", "gb18030" }
-set.fileencoding = "utf-8"
-set.encoding = "utf-8"
-vim.opt.fileformats = { "unix", "dos" }
-vim.opt.fileformat = "unix"
+set.fileencoding  = "utf-8"
+set.encoding      = "utf-8"
+set.fileformat    = "unix"
 
 -- Msys2 shell
 set.shellcmdflag = "-c"
 set.shellquote = ""
 set.shellxquote = ""
 set.shellslash = true
+
+-- Grep
+set.grepprg    = "rg --vimgrep --smart-case"
+set.grepformat = "%f:%l:%c:%m"
 
 -- Tabline: show only filename
 set.tabline = "%!v:lua.MyTabline()"

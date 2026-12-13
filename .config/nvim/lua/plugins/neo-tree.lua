@@ -43,8 +43,8 @@ return {
           never_show_by_pattern = {
             "*.exe",
             "*.pdb",
-            "*.jpg",
-            "*.png",
+            -- "*.jpg",
+            -- "*.png",
           },
           show_hidden_count = false,
         },

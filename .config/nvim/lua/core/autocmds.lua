@@ -7,6 +7,7 @@ local themes = {
 local scheme = require("core.scheme")
 
 local function update_colorscheme()
+  do return end -- temp disable auto switch scheme
   local theme = themes[vim.bo.filetype]
   if not theme then return end
 

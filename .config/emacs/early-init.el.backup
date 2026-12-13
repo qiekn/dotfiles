@@ -1,0 +1,14 @@
+;; @Specal I create early-init.el because I'm using glazeWM
+;; We need do these before frame creation.
+
+;; No menu bar
+(add-to-list 'initial-frame-alist '(menu-bar-lines . 0))
+(add-to-list 'default-frame-alist '(menu-bar-lines . 0))
+
+;; No tool bar
+(add-to-list 'initial-frame-alist '(tool-bar-lines . 0))
+(add-to-list 'default-frame-alist '(tool-bar-lines . 0))
+
+;; Font
+(add-to-list 'initial-frame-alist
+             '(font . "MesloLGM Nerd Font Mono-14"))

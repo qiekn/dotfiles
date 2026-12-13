@@ -1,11 +1,12 @@
+(setq ring-bell-function 'ignore)
 (menu-bar-mode -1)
 (tool-bar-mode -1)
+(scroll-bar-mode -1)
+(blink-cursor-mode 0)
 
-;; Font
-(when (display-graphic-p)
-  (set-face-attribute 'default nil
-                      :family "MesloLGM Nerd Font Mono"
-                      :height 140))
+;; Security
+(setq gnutils-verify-error t)
+(setq tls-checktrust t)
 
 ;; Theme
 (add-to-list 'custom-theme-load-path
@@ -13,6 +14,9 @@
 
 (load-theme 'naysayer t)
 
+;; Font
+(add-to-list 'initial-frame-alist
+             '(font . "MesloLGM Nerd Font Mono-14"))
 
 (setenv "HOME" "C:/msys64/home/user")
 (setq default-directory "C:/msys64/home/user/")

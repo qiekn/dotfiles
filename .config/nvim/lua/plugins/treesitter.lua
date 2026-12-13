@@ -9,10 +9,6 @@ return {
     build = ":TSUpdate",
     main = "nvim-treesitter", -- Sets main module to use for opts
     -- [[ Configure Treesitter ]] See `:help nvim-treesitter`
-    opts = {
-      -- Autoinstall languages that are not installed
-      auto_install = true,
-    },
     -- There are additional nvim-treesitter modules that you can use to interact
     -- with nvim-treesitter. You should go explore a few and see what interests you:
     --
@@ -25,8 +21,10 @@ return {
         pattern = "TSUpdate",
         callback = function()
           require("nvim-treesitter.parsers").jai = {
+            tier = 2,
             install_info = {
               url = "https://github.com/SogoCZE/tree-sitter-jai",
+              revision = "HEAD",
               queries = "queries",
             },
           }

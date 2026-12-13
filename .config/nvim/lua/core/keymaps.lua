@@ -26,8 +26,8 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 })
 
 -- Move Block
-vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
-vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
+-- vim.keymap.set("v", "<Up>", ":m '<-2<CR>gv=gv")
+-- vim.keymap.set("v", "<Down>", ":m '>+1<CR>gv=gv")
 
 -- Scroll UP / DOWN
 -- vim.keymap.set("n", "<c-d>", "<c-d>zz")
@@ -43,6 +43,7 @@ vim.keymap.set("n", "<leader>tc", "<cmd>Conceal<CR>", { desc = "[T]oggle [C]once
 -- ----------------------------------------------------------------------------: Insert Mode
 
 -- when cursor is inside (), press ; --> foo();
+--[[
 vim.keymap.set("i", ";", function()
   -- 1. one line version
   -- return vim.fn.getline("."):sub(vim.fn.col("."), vim.fn.col(".")) == ")" and "<Right>;" or ";"
@@ -58,6 +59,7 @@ vim.keymap.set("i", ";", function()
 
   return ";"
 end, { expr = true, replace_keycodes = true })
+--]]
 
 -- ----------------------------------------------------------------------------: Command Mode
 

@@ -47,7 +47,7 @@ return {
         },
         completion = {
           keyword_length = 3,
-          -- autocomplete = false,
+          autocomplete = false,
           completeopt = "menu,menuone,noinsert",
         },
 

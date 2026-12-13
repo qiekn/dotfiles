@@ -1,9 +1,14 @@
-vim.cmd("command Q q!")
-vim.cmd("command Symbols Neotree document_symbols")
-vim.cmd("command Rmd RenderMarkdown toggle")
+local cmd = vim.cmd
+local command = vim.api.nvim_create_user_command
+local autocmd = vim.api.nvim_create_autocmd
 
--- vim.cmd([[command CollapseEmpty execute "normal! GoZ\<Esc>:g/^$/.,/./-j\<CR>Gdd:noh\<CR>"]])
-vim.cmd([[command CollapseBlank execute "normal! GoZ\<Esc>:g/^[ \<Tab>]*$/.,/[^ \<Tab>]/-j\<CR>Gdd:noh\<CR>"]])
+cmd("command Q q!")
+cmd("command Symbols Neotree document_symbols")
+cmd("command Rmd RenderMarkdown toggle")
+cmd("command Terminal vsplit | terminal")
+
+-- cmd([[command CollapseEmpty execute "normal! GoZ\<Esc>:g/^$/.,/./-j\<CR>Gdd:noh\<CR>"]])
+cmd([[command CollapseBlank execute "normal! GoZ\<Esc>:g/^[ \<Tab>]*$/.,/[^ \<Tab>]/-j\<CR>Gdd:noh\<CR>"]])
 
 -- When you open neovim, change current windows terminal background
 local function sync_terminal_bg()
@@ -18,25 +23,25 @@ local function sync_terminal_bg()
   io.write(string.format("\27]11;%s\7", bg))
 end
 
-vim.api.nvim_create_autocmd("ColorScheme", {
+autocmd("ColorScheme", {
   callback = sync_terminal_bg,
 })
 
-vim.api.nvim_create_autocmd("VimEnter", {
+autocmd("VimEnter", {
   callback = sync_terminal_bg,
 })
 
 -- When exit vim, reset windows terminal background color
 local original_bg = "#282c34"
 
-vim.api.nvim_create_autocmd("VimLeavePre", {
+autocmd("VimLeavePre", {
   callback = function()
     io.write(string.format("\27]11;%s\7", original_bg))
   end,
 })
 
 -- Search jai standard modules
-vim.api.nvim_create_user_command("Jai", function(opts)
+command("Jai", function(opts)
   local jai_modules = "/opt/jai/modules"
   local pattern = opts.args
 
@@ -45,14 +50,33 @@ vim.api.nvim_create_user_command("Jai", function(opts)
     return
   end
 
-  vim.cmd("silent grep! " .. vim.fn.shellescape(pattern) .. " " .. jai_modules)
-  vim.cmd("copen")
+  cmd("silent grep! " .. vim.fn.shellescape(pattern) .. " " .. jai_modules)
+  cmd("copen")
 end, {
   nargs = "+",
 })
 
+command("Grep", function(opts)
+    cmd("silent grep! " .. opts.args)
+    cmd("copen")
+    cmd("redraw!")
+end, {
+    nargs = "+",
+    complete = "file",
+})
+
+command("JaiModules", function()
+  require("grug-far").open({
+    prefills = {
+      paths = "C:/msys64/opt/jai/modules",
+    },
+  })
+end, {
+    desc = "Search Jai modules",
+  })
+
 -- Toggle nvim-cmp autocomplete
-vim.api.nvim_create_user_command("CmpToggle", function()
+command("CmpToggle", function()
   local cmp = require("cmp")
 
   local enabled = cmp.get_config().completion.autocomplete ~= false
@@ -76,24 +100,24 @@ vim.api.nvim_create_user_command("CmpToggle", function()
 end, {})
 
 -- Quick change comment color
-vim.api.nvim_create_user_command("Comment", function(opts)
+command("Comment", function(opts)
   vim.api.nvim_set_hl(0, "Comment", {
     fg = opts.args,
   })
 end, {
-  nargs = 1,
+    nargs = 1,
 
-  complete = function()
-    return {
-      "#40c040",
-      "#8b949e",
-      "#ff0000",
-    }
-  end,
-})
+    complete = function()
+      return {
+        "#40c040",
+        "#8b949e",
+        "#ff0000",
+      }
+    end,
+  })
 
 -- Toggle conceal
-vim.api.nvim_create_user_command("Conceal", function(opts)
+command("Conceal", function(opts)
   local value = opts.args
 
   if value == "on" then
