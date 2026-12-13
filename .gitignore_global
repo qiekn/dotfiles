@@ -10,3 +10,8 @@ run.sh
 
 AGENTS.md
 CLAUDE.md
+
+*.exe
+*.pdb
+
+.build/
