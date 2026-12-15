@@ -35,6 +35,14 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 
 vim.keymap.set("n", "<leader>mk", "`", { desc = "Goto Marks" })
 
+-- mcursor
+vim.keymap.set("n", "<leader>mc", function()
+  local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+end, {
+  desc = "[M]ulticursor [C]lear",
+})
+
 -- clangd
 vim.keymap.set("n", "<leader>tp", ":LspClangdSwitchSourceHeader<CR>", { desc = "C++: Switch Source <-> Header" })
 
