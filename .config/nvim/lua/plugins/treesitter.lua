@@ -22,9 +22,9 @@ return {
         callback = function()
           require("nvim-treesitter.parsers").jai = {
             tier = 2,
+            ---@diagnostic disable-next-line: missing-fields
             install_info = {
               url = "https://github.com/SogoCZE/tree-sitter-jai",
-              revision = "HEAD",
               queries = "queries",
             },
           }
