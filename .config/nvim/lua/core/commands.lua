@@ -5,7 +5,7 @@ local autocmd = vim.api.nvim_create_autocmd
 cmd("command Q q!")
 cmd("command Symbols Neotree document_symbols")
 cmd("command Rmd RenderMarkdown toggle")
-cmd("command Terminal vsplit | terminal")
+-- cmd("command Terminal vsplit | terminal")
 
 -- cmd([[command CollapseEmpty execute "normal! GoZ\<Esc>:g/^$/.,/./-j\<CR>Gdd:noh\<CR>"]])
 cmd([[command CollapseBlank execute "normal! GoZ\<Esc>:g/^[ \<Tab>]*$/.,/[^ \<Tab>]/-j\<CR>Gdd:noh\<CR>"]])
@@ -57,12 +57,12 @@ end, {
 })
 
 command("Grep", function(opts)
-    cmd("silent grep! " .. opts.args)
-    cmd("copen")
-    cmd("redraw!")
+  cmd("silent grep! " .. opts.args)
+  cmd("copen")
+  cmd("redraw!")
 end, {
-    nargs = "+",
-    complete = "file",
+  nargs = "+",
+  complete = "file",
 })
 
 command("JaiModules", function()
@@ -72,19 +72,15 @@ command("JaiModules", function()
     },
   })
 end, {
-    desc = "Search Jai modules",
-  })
+  desc = "Search Jai modules",
+})
 
 -- Toggle nvim-cmp autocomplete
 command("CmpToggle", function()
   local cmp = require("cmp")
 
   local enabled = cmp.get_config().completion.autocomplete ~= false
-
-  local autocomplete = false
-  if not enabled then
-    autocomplete = { cmp.TriggerEvent.TextChanged } or false
-  end
+  local autocomplete = not enabled and { cmp.TriggerEvent.TextChanged } or false
 
   cmp.setup({
     completion = {
@@ -101,20 +97,18 @@ end, {})
 
 -- Quick change comment color
 command("Comment", function(opts)
-  vim.api.nvim_set_hl(0, "Comment", {
-    fg = opts.args,
-  })
+  vim.api.nvim_set_hl(0, "Comment", { fg = opts.args })
 end, {
-    nargs = 1,
+  nargs = 1,
 
-    complete = function()
-      return {
-        "#40c040",
-        "#8b949e",
-        "#ff0000",
-      }
-    end,
-  })
+  complete = function()
+    return {
+      "#40c040",
+      "#23444b",
+      "#ff0000",
+    }
+  end,
+})
 
 -- Toggle conceal
 command("Conceal", function(opts)
