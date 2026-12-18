@@ -52,6 +52,8 @@ return {
 
       -- [[ Configure Telescope ]]
       -- See `:help telescope` and `:help telescope.setup()`
+      local actions = require "telescope.actions"
+      local action_layout = require("telescope.actions.layout")
       require("telescope").setup({
         -- You can put your default mappings / updates / etc. in here
         --  All the info you're looking for is in `:help telescope.setup()`
@@ -61,7 +63,11 @@ return {
         --     i = { ['<c-enter>'] = 'to_fuzzy_refine' },
         --   },
         -- },
-        -- pickers = {}
+        pickers = {
+          find_files = {
+            sorter = require("telescope.sorters").get_substr_matcher(),
+          },
+        },
         extensions = {
           ["ui-select"] = {
             require("telescope.themes").get_dropdown(),
@@ -76,6 +82,13 @@ return {
             "%.wav$",
             "%.mp3$",
             "%.mp4$",
+          },
+          mappings = {
+            i = {
+              ["<C-u>"] = false, -- clear prompt instead of scroll up
+              ["<c-d>"] = actions.delete_buffer + actions.move_to_top,
+              ["<M-p>"] = action_layout.toggle_preview,
+            },
           },
         },
       })
