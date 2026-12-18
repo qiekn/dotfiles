@@ -31,8 +31,9 @@ return {
         -- languages here or re-enable it for the disabled ones.
         local disable_filetypes = {
           c = true,
-          json = true,
           cpp = true,
+          jai = true,
+          json = true,
           glsl = true,
           hlsl = true,
           shaderslang = true,
@@ -51,7 +52,18 @@ return {
           }
         end
       end,
+      formatters = {
+        ["jai-format"] = {
+          command = "jai-format",
+          args = { "-silent", "-to_stdout", "-from_stdin", "$FILENAME" },
+          stdin = true,
+          cwd = function(_, ctx)
+            return vim.fs.root(ctx.filename, ".jai-format")
+          end,
+        },
+      },
       formatters_by_ft = {
+        jai = { "jai-format" },
         lua = { "stylua" },
         go = { "gofmt", "goimports" },
         cpp = { "clang-format" },
